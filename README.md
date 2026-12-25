@@ -4,7 +4,6 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-26354F?style=for-the-badge&logo=streamlit&logoColor=white)](https://apl-logistics-dashboard-mq9jskoiatce2qsftidnxm.streamlit.app/)
 [![Read Paper](https://img.shields.io/badge/Read_Paper-12645B?style=for-the-badge&logo=readthedocs&logoColor=white)](reports/APL_Logistics_IEEE_Research_Paper.pdf)
-[![Download PDF](https://img.shields.io/badge/Download_PDF-374151?style=for-the-badge&logo=github&logoColor=white)](https://github.com/venkatasumanth987-ui/apl-logistics-dashboard/raw/refs/heads/main/reports/APL_Logistics_IEEE_Research_Paper.pdf)
 [![View on Zenodo](https://img.shields.io/badge/View_on_Zenodo-1565A7?style=for-the-badge&logo=zenodo&logoColor=white)](https://zenodo.org/records/25630571)
 
 ## Research paper
