@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.streamlit/secrets.toml
+.DS_Store
+*.csv
+*.zip
+
+data/
+*.csv.gz
+*.bundle
+screenshots/

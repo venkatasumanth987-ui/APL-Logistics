@@ -1,0 +1,53 @@
+[data-testid=stMainBlockContainer]{padding:2.75rem 3.3% 3rem; max-width:1620px}
+[data-testid=stHeader]{background:transparent;height:2rem}
+[data-testid=stSidebar]{border-right:1px solid #dfe5ed;min-width:265px}
+[data-testid=stSidebarHeader]{height:2.5rem}
+[data-testid=stSidebarUserContent]{padding:0 1.3rem 1.5rem}
+[data-testid=stSidebar] [data-testid=stVerticalBlock]{gap:.78rem}
+[data-testid=stSidebar] label p{font-size:13px;font-weight:550;color:#43536b}
+[data-baseweb=select]>div{font-size:.89rem;background:#fff;border-radius:8px}
+[data-testid=stDownloadButton] button{font-weight:600}
+[data-testid=stVerticalBlockBorderWrapper]{box-shadow:0 2px 4px #1b385905;background:white;border-radius:15px}
+.brand{display:flex;gap:11px;align-items:center;font-size:21px;letter-spacing:-.7px;font-weight:750;padding-bottom:22px;border-bottom:1px solid #e4eaf1}
+.brand svg{width:38px;height:38px}
+.filterTitle{display:flex;align-items:center;gap:8px;font-weight:650;margin:7px 0 1px}
+.title{font-weight:740;letter-spacing:-1.2px;font-size:clamp(25px,2.35vw,36px);line-height:1.15}
+.context{display:flex;gap:10px;align-items:center;color:#63728a;font-size:14px;margin-top:9px;flex-wrap:wrap}
+.status{font-weight:600;display:inline-flex;gap:6px;align-items:center;color:#067466;font-size:13px}
+.status:before{content:'';width:7px;height:7px;background:#0fa58a;border-radius:50%}
+.st-key-nav [role=radiogroup]{gap:clamp(14px,2.2vw,44px);border-bottom:1px solid #dbe2eb}
+.st-key-nav [role=radiogroup] label{margin:0;padding:10px 0 11px;border-bottom:3px solid transparent;color:#64738a}
+.st-key-nav [role=radiogroup] label>div:first-child{display:none}
+.st-key-nav [role=radiogroup] label>div:nth-child(2){padding:0}
+.st-key-nav [role=radiogroup] label p{font-size:15px;font-weight:550}
+.st-key-nav [role=radiogroup] label:has(input:checked){color:#06786c;border-color:#088878}
+.st-key-nav label:focus-within{outline:1px dotted #078176}
+.st-key-nav [data-testid=stIconMaterial]{font-size:19px;vertical-align:-4px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:6px 0 2px}
+.kpi{background:white;border:1px solid #dfe6ef;border-radius:14px;padding:17px 18px;box-shadow:0 2px 4px #1b385905}
+.kpi .tag{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:550;color:#4c5d74}
+.kpi .icon{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;flex:none}
+.kpi strong{display:block;font-weight:700;font-size:clamp(23px,2vw,34px);letter-spacing:-.8px;margin:6px 0 1px}
+.kpi small,.hint{color:#64748b;font-size:13px}
+.panel{font-weight:650;font-size:18px;letter-spacing:-.3px}
+.hint{margin-top:2px}
+.key{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:6px 4px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:9px}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:12px}.st-key-nav [role=radiogroup] label p{font-size:13px}}
+@media(max-width:520px){.kpi .tag{font-size:12px;gap:5px}.kpi small{font-size:11px}.kpi strong{font-size:21px}.kpi .icon{width:24px;height:24px}.st-key-nav [role=radiogroup] label{padding:2px 0}.st-key-nav [role=radiogroup]{gap:8px 15px}}
+[data-testid=stVerticalBlock]:has(> .stElementContainer > .stHtml > .panel){background:white;border-radius:14px;box-shadow:0 2px 4px #1b385905;padding:19px 21px}
+[data-testid=stSidebar] [data-testid=stVerticalBlock]{gap:.55rem}
+[data-testid=stSidebarHeader]{height:1.7rem}
+[data-testid=stSidebarUserContent]{padding-top:0}
+[data-testid=stMainBlockContainer]{padding-top:2.1rem}
+[data-testid=stSidebar] [data-baseweb=select]>div{min-height:36px;height:36px}
+[data-testid=stSidebarUserContent]{padding-inline:0}
+.st-key-nav label:focus-within:not(:has(input:focus-visible)){outline:0}
+.st-key-measure [role=radiogroup]{gap:0;border:1px solid #dbe2e9;border-radius:8px;overflow:hidden}
+.st-key-measure label{margin:0;padding:5px 12px}
+.st-key-measure label>div:first-child{position:absolute;opacity:0}
+.st-key-measure label>div:nth-child(2){padding:0}
+.st-key-measure label p{font-size:13px}
+.st-key-measure label:has(input:checked){color:#006958;background:#def5ef}
+.st-key-measure label:focus-visible{outline:2px solid #087f73}
+.st-key-nav [role=radiogroup] label>div:first-child{display:flex;position:absolute;opacity:0}
