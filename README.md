@@ -5,7 +5,8 @@
 [![Live Demo](https://img.shields.io/badge/Live_Demo-26354F?style=for-the-badge&logo=streamlit&logoColor=white)](https://apl-logistics-dashboard-mq9jskoiatce2qsftidnxm.streamlit.app/)
 [![Read Paper](https://img.shields.io/badge/Read_Paper-12645B?style=for-the-badge&logo=readthedocs&logoColor=white)](reports/APL_Logistics_IEEE_Research_Paper.pdf)
 [![View on Zenodo](https://img.shields.io/badge/View_on_Zenodo-1565A7?style=for-the-badge&logo=zenodo&logoColor=white)](https://zenodo.org/records/25630571)
-[![Watch Video](https://img.shields.io/badge/Watch_Video-CC0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/9iERgiap0kI)
+[![Project Video](https://img.shields.io/badge/Project_Video-CC0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/9iERgiap0kI)
+[![Internship Video](https://img.shields.io/badge/Internship_Video-26354F?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/OoByWaLL6MQ)
 
 [![APL Logistics dashboard with market filters and the synthetic dataset summary](https://github.com/user-attachments/assets/4e57c6bd-94ef-4e9c-a5ee-2c8037919912)](https://apl-logistics-dashboard-mq9jskoiatce2qsftidnxm.streamlit.app/)
 
