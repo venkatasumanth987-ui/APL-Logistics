@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="28" viewBox="0 0 117 28" role="img" aria-label="Read Paper">
+  <title>Read Paper</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.75"><stop stop-color="#133d49"/><stop offset="1" stop-color="#072730"/></linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="116" height="27" rx="6" fill="url(#bg)" stroke="#277576"/><g color="#4edecc"><g transform="translate(10 5) scale(0.75)"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h6" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="2"/></g></g><text x="34" y="18.6" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="13" fill="white" textLength="72" lengthAdjust="spacingAndGlyphs">Read Paper</text>
+</svg>
