@@ -11,15 +11,15 @@ from calculations import rollup, accounts, scenario, comparison
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title='APL Logistics | Profitability',page_icon=':material/package_2:',layout='wide')
 st.html('<style>'+ (ROOT/'style.css').read_text() +'</style>')
-TEAL, BLUE, GOLD, VIOLET, RED = '#098879','#5076d9','#f2ac48','#8462cc','#ce534c'
-INK, MUTED = '#172b45','#61728a'
+TEAL, BLUE, GOLD, VIOLET, RED = '#35d4bf','#74a8ff','#ffb05c','#b19afa','#ff797c'
+INK, MUTED = '#edf5ff','#a7bad2'
 icons = [
     'M3 6h18v13H3z M3 10h18 M7 15h3',
     'M3 18l7-7 4 4 7-9 M15 6h6v6',
     'M5 19L19 5 M9 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M20 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
     'M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a4 4 0 0 1 0 7 M18 15q4 1 4 6',
     'M3 6h5m4 0h9M3 18h9m4 0h5M8 3v6h4V3zM12 15v6h4v-6z']
-ICON_COLORS=[BLUE,TEAL,VIOLET,'#bd7716',INK]
+ICON_COLORS=[BLUE,TEAL,VIOLET,GOLD,INK]
 def svg_image(raw):
     encoded=b64encode(raw.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').encode()).decode()
     return f'<img alt="" src="data:image/svg+xml;base64,{encoded}">'
@@ -44,17 +44,17 @@ def panel(title, hint=''):
 def cards(items):
     s=''
     for i, (name,value,hint) in enumerate(items):
-        color=[BLUE,TEAL,VIOLET,'#bd7716'][i]
+        color=[BLUE,TEAL,VIOLET,GOLD][i]
         s+=f'<div class="kpi"><div class="tag"><span class="icon" style="color:{color};background:{color}15">{icon(i)}</span>{name}</div><strong>{value}</strong><small>{hint}</small></div>'
     st.html('<div class="cards">'+s+'</div>')
 
 def chart(f,h=280,margin=None):
     f.update_layout(height=h,margin=margin or dict(t=10,b=10,l=8,r=12),
-        font=dict(family='Arial, sans-serif',size=13,color=MUTED),
-        hoverlabel=dict(bgcolor='white',font_size=13,font_color=INK),
+        template='plotly_dark',font=dict(family='Arial, sans-serif',size=13,color=MUTED),
+        hoverlabel=dict(bgcolor='#192a40',font_size=13,font_color=INK),
         paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',showlegend=False)
-    f.update_xaxes(gridcolor='#e9eef4',automargin=True,zerolinecolor='#cbd5df')
-    f.update_yaxes(gridcolor='#e9eef4',automargin=True,zerolinecolor='#cbd5df')
+    f.update_xaxes(gridcolor='#23354b',automargin=True,zerolinecolor='#425871')
+    f.update_yaxes(gridcolor='#23354b',automargin=True,zerolinecolor='#425871')
     st.plotly_chart(f,theme=None,width='stretch',config={'displayModeBar':False,'scrollZoom':False})
 
 def bars(t,metric='Profit',height=270,color=TEAL):
@@ -63,11 +63,11 @@ def bars(t,metric='Profit',height=270,color=TEAL):
     fmt='%' if metric=='Margin' else ''
     labels=[compact(v)+fmt for v in x]
     fig=go.Figure(go.Bar(y=t.index.astype(str).tolist(),x=x,orientation='h',
-        marker_color=[color if v>=0 else RED for v in x],marker_cornerradius=5,
+        marker_color=[RED if v<0 else (color if v==x.max() or metric=='Profit' and t.index.name!='market' else '#377e94') for v in x],marker_cornerradius=5,
         text=labels,textposition='outside',cliponaxis=False,textfont_color=INK,
         hovertemplate='%{y}<br>'+metric+'   %{x:,.2f}'+fmt+'<extra></extra>'))
     span=max(abs(x).max(),.01)
-    fig.update_layout(bargap=.43)
+    fig.update_layout(bargap=.5)
     fig.update_xaxes(range=[min(0,x.min()-span*.28) if x.min()<0 else 0,max(0,x.max()+span*.28) if x.max()>0 else 0.01],
                      ticksuffix=fmt,nticks=5)
     fig.update_yaxes(type='category',showgrid=False,ticks='outside',tickcolor='rgba(0,0,0,0)',ticklen=9)
@@ -110,15 +110,41 @@ with st.sidebar:
     lo,hi=st.slider('Discount rate',0,25,(0,25),format='%d%%',key='filter_discount')
     d=d[d.rate.between(lo/100,hi/100)]
     st.button('Reset filters',on_click=reset,icon=':material/restart_alt:',width='stretch')
-    st.caption('Options follow the filters above them. Country names follow the source file.')
 
-left,right=st.columns([4,1],vertical_alignment='center')
-with left:
-    scope=status.replace('_',' ').capitalize()
-    st.html(f'<div class="title">Profitability dashboard</div><div class="context"><span class="status">{mode} · {escape(scope)}</span> · <span>{len(d):,} records</span> · <span>{d.market.nunique()} market{"s" if d.market.nunique()!=1 else ""}</span></div>')
-with right:
+
+
+
+def harbor():
+    containers = ''.join(
+        f'<rect x="{110+col*34}" y="{88-row*14}" width="32" height="12" rx="1" fill="{shade}"/><rect x="{110+col*34}" y="{88-row*14}" width="32" height="12" fill="url(#rib)"/>'
+        for col, stack in enumerate(['ta','bat','ttb','ab','btt','ta','bt','a'])
+        for row,code in enumerate(stack)
+        for shade in [dict(t='#1c939c',b='#3771a0',a='#f39952')[code]])
+    return svg_image(f"""<svg viewBox="0 0 500 150" width="500" height="150">
+    <defs><pattern id="rib" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#071a32" stroke-opacity=".24"/></pattern></defs>
+    <circle cx="350" cy="79" r="59" fill="#f6a766"/>
+    <path fill="#1b4d65" d="M0 120v-11h30V88h19v11h17V79h18v24h286V88h25V63h13v26h23V73h19v28h50v19Z"/>
+    <g stroke="#316c80" fill="none" stroke-width="3"><path d="M401 111l18-85 21 85M360 44h128L419 25l-59 19M452 110l12-59 16 59M421 64h79"/><path d="M373 44v27m7-27v27" stroke-width="1"/></g>
+    <path fill="#85b9c5" d="M66 105V65h-5V54h45v11h-5v40z"/><path stroke="#90c7cd" stroke-width="2" d="M82 54V30m-9 10h18m-4 14V43"/>
+    <path stroke="#0e3652" stroke-width="5" stroke-dasharray="6 2" d="M65 60h39M71 73h26M71 83h26"/>
+    {containers}
+    <path fill="#071526" d="M33 97h77l12 5h211l18-9h66l-36 36H56z"/>
+    <path fill="#e57846" d="M49 118h343l-11 11H56z"/>
+    <path stroke="#a4dae3" stroke-width="2" stroke-dasharray="4 6" d="M354 103h34"/>
+    <path d="M0 127h500v23H0z" fill="#124155"/>
+    <path stroke="#58b3ba" stroke-width="2" opacity=".65" d="M8 127h100m221 0h139M90 136h98m34-4h69m-12 10h81m46-7h92M44 144h89"/>
+    <path stroke="#f1ab6b" stroke-width="2" d="M317 132h70m-80 4h50m-20 7h37"/></svg>""")
+
+scope=status.replace('_',' ').capitalize()
+markets=d.market.nunique()
+st.html(f"""<div class="mast"><div class="ship">{harbor()}</div>
+<div class="copy"><div class="source">APL Logistics · {mode}</div>
+<h1>Profitability dashboard</h1>
+<div class="context">{len(d):,} records · {escape(scope)} &nbsp; / &nbsp; {markets} market{'s' if markets!=1 else ''} &nbsp; / &nbsp; {d['product'].nunique()} products</div></div></div>""")
+with st.sidebar:
     st.download_button('Export CSV',lambda:d.to_csv(index=False).encode('utf-8-sig'),'synthetic_demo.csv' if is_demo else 'APL_filtered.csv','text/csv',
-                       icon=':material/download:',type='primary',disabled=d.empty)
+                       icon=':material/download:',type='primary',disabled=d.empty,width='stretch')
+    st.link_button('Research paper ↗', 'https://doi.org/10.5281/zenodo.25630571',width='stretch')
 pages={'Overview':'space_dashboard','Customers':'group','Products':'inventory_2','Discounts':'sell'}
 page=st.radio('Dashboard section',list(pages),format_func=lambda x:f':material/{pages[x]}: {x}',
               horizontal=True,label_visibility='collapsed',key='nav')
@@ -140,18 +166,20 @@ if page=='Overview':
     l,r=st.columns([1.6,1])
     with l,st.container(border=True):
         metric=st.session_state.get('measure') or 'Profit'
-        panel(metric+' by market' if metric!='Net' else 'Net sales by market','Ranked across the selected markets')
+        ranking=rollup(d,'market').sort_values(metric,ascending=False)
+        lead=ranking.index[0]
+        panel('Market performance',f"{lead} leads at {ranking.iloc[0][metric]:,.2f}{'%' if metric=='Margin' else ''}" if len(ranking)>1 else str(lead))
         metric=st.radio('Measure',['Profit','Net','Margin'],format_func=lambda m:{'Net':'Net sales','Margin':'Margin %'}.get(m,m),horizontal=True,key='measure',label_visibility='collapsed') or 'Profit'
-        bars(rollup(d,'market'),metric,262)
+        bars(ranking,metric,250)
     with r,st.container(border=True):
         panel('Customer segments','Share of net sales')
         seg=seg.sort_values('Net',ascending=False)
-        colors=[TEAL,BLUE,GOLD]
+        colors=[{'Consumer':TEAL,'Corporate':BLUE,'Home Office':GOLD}.get(k,VIOLET) for k in seg.index]
         fig=go.Figure(go.Pie(labels=seg.index,values=seg.Net,hole=.73,sort=False,direction='clockwise',
-            marker=dict(colors=colors,line=dict(color='white',width=3)),textinfo='none',
+            marker=dict(colors=colors,line=dict(color='#101d2e',width=3)),textinfo='none',
             hovertemplate='%{label}<br>%{value:,.2f} · %{percent}<extra></extra>'))
-        fig.add_annotation(x=.5,y=.5,text=f'<b>{compact(net)}</b><br><span style="font-size:12px">Net sales</span>',font_size=19,font_color=INK,showarrow=False)
-        chart(fig,207,dict(t=2,b=3,l=0,r=0))
+        fig.add_annotation(x=.5,y=.5,text=f'<b>{compact(net)}</b><br><span style="font-size:12px">Net sales</span>',font_size=18,font_color=INK,showarrow=False)
+        chart(fig,193,dict(t=2,b=3,l=0,r=0))
         st.html(''.join(f'<div class="key"><span><i style="background:{color}"></i>{escape(label)}</span><b>{100*v/net:.1f}%</b></div>' for color,(label,v) in zip(colors,seg.Net.items())))
     with st.container(border=True):
         panel('Geographic performance','Compare sales and profit across destinations')
@@ -207,8 +235,8 @@ elif page=='Products':
         counts=grid.Records.unstack().loc[chosen]
         bound=max(1,abs(mat).max().max())
         f=go.Figure(go.Heatmap(x=mat.columns,y=mat.index,z=mat.values,customdata=counts.values,
-            text=mat.map(lambda v: '' if pd.isna(v) else f'{v:.1f}%').values,texttemplate='%{text}',xgap=3,ygap=3,hoverongaps=False,
-            colorscale=[[0,'#e18274'],[.5,'#f3f6fa'],[1,'#28ad9b']],zmin=-bound,zmax=bound,
+            text=mat.map(lambda v: '' if pd.isna(v) else f'{v:.1f}%').values,texttemplate='%{text}',textfont=dict(color='#fff'),xgap=3,ygap=3,hoverongaps=False,
+            colorscale=[[0,'#a13b50'],[.5,'#1b2c42'],[1,'#08756d']],zmin=-bound,zmax=bound,
             showscale=False,hovertemplate='%{y} · %{x}<br>Margin %{z:.2f}%<br>%{customdata:,} records<extra></extra>'))
         f.update_yaxes(autorange='reversed',showgrid=False)
         f.update_xaxes(side='top',showgrid=False)
