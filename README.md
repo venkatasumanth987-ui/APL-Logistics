@@ -2,29 +2,20 @@
 
 **Which markets generate the most profit, and which retain the most per sale?** Compare both rankings, identify products with thin margins and test how a new discount could change profit.
 
-![Python](https://img.shields.io/badge/Python-306998?style=flat-square&logo=python&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-26354F?style=for-the-badge&logo=streamlit&logoColor=white)](https://apl-logistics-dashboard-mq9jskoiatce2qsftidnxm.streamlit.app/)
+[![Read Paper](https://img.shields.io/badge/Read_Paper-12645B?style=for-the-badge&logo=readthedocs&logoColor=white)](reports/APL_Logistics_IEEE_Research_Paper.pdf)
+[![Download PDF](https://img.shields.io/badge/Download_PDF-374151?style=for-the-badge&logo=github&logoColor=white)](https://github.com/venkatasumanth987-ui/apl-logistics-dashboard/raw/refs/heads/main/reports/APL_Logistics_IEEE_Research_Paper.pdf)
+[![View on Zenodo](https://img.shields.io/badge/View_on_Zenodo-1565A7?style=for-the-badge&logo=zenodo&logoColor=white)](https://zenodo.org/records/25630571)
 
-## 🌐 Live Demo
+## Research paper
 
-[![APL Logistics Live Demo](https://img.shields.io/badge/APL_Logistics-Live_Demo-gold?style=for-the-badge&logo=googlechrome&logoColor=white)](https://apl-logistics-dashboard-mq9jskoiatce2qsftidnxm.streamlit.app/)
+**[Customer Profitability and Discount Margin Analysis: An APL Logistics Case Study](reports/APL_Logistics_IEEE_Research_Paper.pdf)**  
+Boddapati Venkata Sumanth · 3 pages · 25 December 2026 · [DOI 10.5281/zenodo.25630571](https://doi.org/10.5281/zenodo.25630571)
 
-**Live Website:** [Explore APL Logistics](https://apl-logistics-dashboard-mq9jskoiatce2qsftidnxm.streamlit.app/)
+Across 59,491 completed records, the full-price margin exceeded the discounted margin by **1.16 percentage points**. With the same product and market weights, the gap narrowed to **0.87 points**. The comparison cannot establish how changing discounts would affect profit.
 
 > [!NOTE]
 > The project video covers the original case study of **180,519 records**. The public dashboard generates **18,000 synthetic records** with a fixed seed. The tables and examples below use the demo so you can reproduce them without private customer data.
-
-## 📄 Research Report
-
-[![Read the report](https://img.shields.io/badge/Research_Report-Read_PDF-12645B?style=for-the-badge&logo=readthedocs&logoColor=white)](reports/APL_Logistics_IEEE_Research_Paper.pdf)
-
-**[Customer Profitability and Discount Margin Analysis: An APL Logistics Case Study](reports/APL_Logistics_IEEE_Research_Paper.pdf)** · Boddapati Venkata Sumanth · 3 pages
-
-[Zenodo DOI: 10.5281/zenodo.25630571](https://doi.org/10.5281/zenodo.25630571)
-
-The report examines 59,491 completed records from the original case study. The margin gap between full-price and discounted sales fell from 1.16 to 0.87 percentage points after adjusting for product and market mix.
 
 ## 🎥 Video Walkthroughs
 
@@ -40,7 +31,7 @@ High sales can hide weak margins. This Unified Mentor project compares customers
 
 The dashboard opens with order status set to **COMPLETE**. Use the sidebar to narrow the selection by location, customer segment, category, product or recorded discount. Choose **Reset filters** to reproduce the figures below.
 
-## Project at a Glance
+## Synthetic demo at a glance
 
 | Measure | Value |
 | --- | ---: |
@@ -74,7 +65,7 @@ The dashboard opens with order status set to **COMPLETE**. Use the sidebar to na
 4. **Flag products.** Identify products at or above the 75th percentile of net sales with margins below the selected portfolio margin.
 5. **Model a discount.** Apply one proposed rate to gross sales. Add the resulting change in net sales to profit while keeping volume, gross prices and costs fixed.
 
-## Key Results
+## Discount scenario on synthetic data
 
 | Measure | Demo baseline | Uniform 10% discount |
 | --- | ---: | ---: |
@@ -96,7 +87,7 @@ Under those assumptions, simulated profit increases by **138,033.14** and margin
 
 ## Run Locally
 
-Use Python 3.12 and Git. Run these commands in a fresh virtual environment.
+Use Python 3.12 and Git. Run the commands below in a fresh virtual environment.
 
 ```bash
 git clone https://github.com/venkatasumanth987-ui/apl-logistics-dashboard.git
@@ -106,6 +97,10 @@ python -m streamlit run app.py
 ```
 
 Open the local URL printed in the terminal, usually [localhost:8501](http://localhost:8501). Press **Ctrl+C** to stop the server.
+
+### Verify the dashboard
+
+Run `python verify.py` from the project folder to check the financial calculations, navigation, filters, reset button and discount simulator.
 
 ## Repository Guide
 
@@ -128,4 +123,4 @@ Test discounts on comparable products before changing prices across the portfoli
 
 ---
 
-**[B Venkata Sumanth](https://github.com/venkatasumanth987-ui)** · Unified Mentor internship · [Explore the EduPro project](https://github.com/venkatasumanth987-ui/EduPro)
+**[Boddapati Venkata Sumanth](https://github.com/venkatasumanth987-ui)** · Unified Mentor internship · [Explore the EduPro project](https://github.com/venkatasumanth987-ui/EduPro)
