@@ -18,9 +18,11 @@
 
 ## 📄 Research Report
 
-[![Read the report](https://img.shields.io/badge/Research_Report-Read_PDF-12645B?style=for-the-badge&logo=readthedocs&logoColor=white)](reports/APL_Logistics.pdf)
+[![Read the report](https://img.shields.io/badge/Research_Report-Read_PDF-12645B?style=for-the-badge&logo=readthedocs&logoColor=white)](reports/APL_Logistics_IEEE_Research_Paper.pdf)
 
-**[Customer Profitability and Discount Margins in the APL Logistics Case Study](reports/APL_Logistics.pdf)** · Boddapati Venkata Sumanth · 6 pages
+**[Customer Profitability and Discount Margin Analysis: An APL Logistics Case Study](reports/APL_Logistics_IEEE_Research_Paper.pdf)** · Boddapati Venkata Sumanth · 3 pages
+
+[Zenodo DOI: 10.5281/zenodo.25630571](https://doi.org/10.5281/zenodo.25630571)
 
 The report examines 59,491 completed records from the original case study. The margin gap between full-price and discounted sales fell from 1.16 to 0.87 percentage points after adjusting for product and market mix.
 
@@ -109,7 +111,7 @@ Open the local URL printed in the terminal, usually [localhost:8501](http://loca
 
 | File or folder | Purpose |
 | --- | --- |
-| [reports](reports/) | Six-page research report with methods, results and references |
+| [reports](reports/) | Three-page research report with methods, results and references |
 | [videos](videos/) | Project walkthrough and Unified Mentor internship reflection |
 | [app.py](app.py) | Streamlit dashboard, filters and CSV exports |
 | [calculations.py](calculations.py) | Margin, customer tiers and discount scenarios |
