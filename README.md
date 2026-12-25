@@ -20,13 +20,13 @@ The market that earns the most profit may keep a smaller share of each sale. Com
 
 Reset the filters and switch Overview from Profit to Margin. Europe leads in profit at **273,479.18**. Africa leads in margin by just 0.07 percentage points. The dashboard divides total profit by total net sales, so larger sales carry more weight.
 
-![Profit margin by market](./docs/readme/figure-1.svg)
+![Profitability dashboard](./docs/readme/profitability-dashboard.png)
 
 ### 2. Test a uniform discount
 
 In Discounts, set the proposed rate to 10%. This replaces the recorded discounts across the selection. It can raise profit because some existing discounts are larger. The model holds sales volume, gross prices and costs fixed.
 
-![Profit under a uniform 10% discount](./docs/readme/figure-2.svg)
+![Discount scenario analysis](./docs/readme/discount-scenario-analysis.png)
 
 ## Languages and tools
 
@@ -40,12 +40,12 @@ In Discounts, set the proposed rate to 10%. This replaces the recorded discounts
 
 ```text
 apl-logistics/
-├── app.py             Dashboard views and filters
-├── sample_data.py     Reproducible synthetic orders
-├── calculations.py    Profit, tiers and discount scenarios
-├── verify.py          Calculation and interface checks
-├── reports/           Research paper
-└── videos/            Project and internship recordings
+â”œâ”€â”€ app.py             Dashboard views and filters
+â”œâ”€â”€ sample_data.py     Reproducible synthetic orders
+â”œâ”€â”€ calculations.py    Profit, tiers and discount scenarios
+â”œâ”€â”€ verify.py          Calculation and interface checks
+â”œâ”€â”€ reports/           Research paper
+â””â”€â”€ videos/            Project and internship recordings
 ```
 
 ## Run locally
