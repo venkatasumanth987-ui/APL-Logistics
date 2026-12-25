@@ -9,7 +9,7 @@ from sample_data import demo_records
 from calculations import rollup, accounts, scenario, comparison
 
 ROOT = Path(__file__).resolve().parent
-st.set_page_config(page_title='APL Logistics | Supply Chain Intelligence',page_icon=':material/package_2:',layout='wide')
+st.set_page_config(page_title='APL Logistics | Supply Chain Intelligence',page_icon=':material/package_2:',layout='wide',initial_sidebar_state='collapsed')
 st.html('<style>'+ (ROOT/'style.css').read_text() +'</style>')
 TEAL, BLUE, GOLD, VIOLET, RED = '#4bd9bd','#75b7e7','#f3bd76','#b7a4df','#ff8880'
 INK, MUTED = '#edf7f5','#afc5c7'
@@ -163,6 +163,83 @@ def navigate(destination):
 def open_paper():
     st.link_button('Read research paper ↗', 'https://doi.org/10.5281/zenodo.25630571',width='stretch')
 
+# Keep the two portfolio projects visually consistent while documenting only
+# technologies and analytical methods actually used in APL Logistics.
+PAPER_DOI = 'https://doi.org/10.5281/zenodo.25630571'
+PAPER_PDF = 'https://github.com/venkatasumanth987-ui/apl-logistics/blob/main/reports/APL_Logistics_IEEE_Research_Paper.pdf'
+REPO_URL = 'https://github.com/venkatasumanth987-ui/apl-logistics'
+PROJECT_VIDEO = 'https://youtu.be/9iERgiap0kI'
+TECH_STACK = [
+    ('Py', 'Python', 'Implements record generation, filtering, financial aggregation and scenario calculations.'),
+    ('Pd', 'pandas', 'Loads tabular records, groups sales and profit, and prepares downloadable tables.'),
+    ('Np', 'NumPy', 'Handles percentiles, numeric arrays and the modeled discount-sensitivity series.'),
+    ('Pl', 'Plotly', 'Interactive market charts, heatmaps, scatter plots and scenario visualizations.'),
+    ('St', 'Streamlit', 'Runs the dashboard, navigation, widgets, filtering and file exports.'),
+    ('Gh', 'GitHub', 'Hosts source code, the research paper, documentation and the project video.'),
+    ('HTML', 'HTML', 'Structures the custom dashboard landing sections, illustrations and metric cards.'),
+    ('CSS', 'CSS', 'Provides the ocean-green interface, responsive layouts, animations and full-width reflow.'),
+    ('CSV', 'CSV', 'Supports tabular record loading and filtered data or summary exports.'),
+    ('QA', 'AppTest', 'Verifies page navigation, filter resets and numerical outputs without a browser.'),
+    ('Git', 'Git', 'Tracks reproducible source revisions and deployment changes.'),
+    ('CL', 'Streamlit Cloud', 'Publishes the live interactive dashboard from the GitHub repository.'),
+]
+LOGO_DIR = ROOT / 'assets' / 'logos'
+
+def section(title, subtitle=''):
+    st.html(f'<div class="portfolio-section"><h2>{escape(title)}</h2>'+
+            (f'<p>{escape(subtitle)}</p>' if subtitle else '')+'</div>')
+
+def technology_stack():
+    section('Technology stack', 'Select a technology to see how it supports this project.')
+    parts=[]
+    for i,(symbol,name,desc) in enumerate(TECH_STACK):
+        logo=LOGO_DIR/f'{symbol}.svg'
+        if logo.is_file():
+            encoded=b64encode(logo.read_bytes()).decode('ascii')
+            badge=f'<span class="tech-logo"><img alt="" src="data:image/svg+xml;base64,{encoded}"></span>'
+        else:
+            badge=f'<span class="tech-symbol">{escape(symbol)}</span>'
+        parts.append(f'<details class="tech-card" style="--delay:{min(i,7)*45}ms"><summary>{badge}<span class="tech-name">{escape(name)}</span><span class="tech-caret" aria-hidden="true">+</span></summary><p>{escape(desc)}</p></details>')
+    st.html('<div class="tech-grid">'+''.join(parts)+'</div>')
+
+WORKFLOW = [
+    ('Data explorer','Dataset','Explore fields, order-item records and source coverage.','database'),
+    ('Overview','Market analysis','Compare net sales, reported profit and margin by geography.','space_dashboard'),
+    ('Customers','Customer analysis','Identify profitable accounts, customer tiers and loss exposures.','group'),
+    ('Products','Product performance','Find high-sales categories and low-margin products.','inventory_2'),
+    ('Discounts','Scenario modeling','Evaluate observed discounts and test a proposed rate.','sell'),
+]
+
+def workflow(prefix):
+    section('How APL Logistics works', 'Follow the analysis from source records to a pricing scenario.')
+    with st.container(key=f'{prefix}_workflow'):
+        for i,(col,(target,title,desc,ic)) in enumerate(zip(st.columns(5),WORKFLOW)):
+            with col,st.container(border=True):
+                st.html(f'<div class="workflow-card" style="--delay:{i*60}ms"><span class="workflow-icon">{icon([0,1,3,4,2][i])}</span><h3>{escape(title)}</h3><p>{escape(desc)}</p></div>')
+                st.button('Explore',icon=f':material/{ic}:',on_click=navigate,args=(target,),key=f'{prefix}_{target}',width='stretch',help=f'Open {target}')
+
+def case_story():
+    section('From shipment records to better pricing decisions')
+    st.html("""
+    <div class="story-grid">
+      <article class="story-card" style="--delay:0ms"><span class="story-tag">The problem</span><h3>Sales alone do not reveal profitability</h3><p>A high-revenue market, customer or product can still lose money after discounting and recorded costs. Portfolio totals can conceal loss-making transactions.</p></article>
+      <article class="story-card" style="--delay:75ms"><span class="story-tag">The solution</span><h3>Compare margin at multiple levels</h3><p>Use sales-weighted profit margins, account tiers, market and product comparisons, and a discount sensitivity model that holds volume and costs constant.</p></article>
+      <article class="story-card" style="--delay:150ms"><span class="story-tag">The outcome</span><h3>Evidence for targeted review</h3><p>In the research case, the 1.16 percentage-point observed full-price advantage narrowed to 0.87 points after standardizing product and market weights.</p><small>Research result, not a causal claim or a demo statistic.</small></article>
+    </div>""")
+
+def resources(prefix):
+    section('Research resources')
+    with st.container(key=f'{prefix}_resources'):
+        for col,(title,desc,label,url,ic) in zip(st.columns(4),[
+            ('Research paper','Read the original case study, analysis and limitations.','Read paper',PAPER_PDF,'description'),
+            ('Zenodo publication','Open the research record and DOI metadata.','View on Zenodo',PAPER_DOI,'open_in_new'),
+            ('Project walkthrough','Watch the project explanation and analytical approach.','Watch video',PROJECT_VIDEO,'play_circle'),
+            ('Source code','Inspect the implementation, demo data generator and tests.','View on GitHub',REPO_URL,'code'),
+        ]):
+            with col,st.container(border=True):
+                st.html(f'<div class="resource-card"><h3>{title}</h3><p>{desc}</p></div>')
+                st.link_button(label,url,icon=f':material/{ic}:',width='stretch')
+
 with st.sidebar:
     st.download_button('Export CSV',lambda:d.to_csv(index=False).encode('utf-8-sig'),'synthetic_demo.csv' if is_demo else 'APL_filtered.csv','text/csv',
                        icon=':material/download:',type='primary',disabled=d.empty,width='stretch')
@@ -182,39 +259,26 @@ if page=='Home':
     <div class="landing-illustration">{harbor()}</div>
     </div>""")
     with st.container(key='landing_actions'):
-        a,b,c=st.columns(3)
+        a,b,c,v=st.columns(4)
         a.button('Explore dashboard',icon=':material/arrow_forward:',type='primary',on_click=navigate,args=('Overview',),width='stretch',key='home_dashboard')
-        b.button('How it works',icon=':material/account_tree:',on_click=navigate,args=('Project',),width='stretch')
-        c.link_button('Open research paper', 'https://doi.org/10.5281/zenodo.25630571',icon=':material/description:',width='stretch')
+        b.button('How it works',icon=':material/account_tree:',on_click=navigate,args=('Project',),width='stretch',key='home_how')
+        c.link_button('Open research paper', PAPER_DOI,icon=':material/description:',width='stretch')
+        v.link_button('Watch project video', PROJECT_VIDEO,icon=':material/play_circle:',width='stretch')
     st.html('<div class="section-label">Dataset footprint <span>Before analysis filters</span></div>')
     st.html('<div class="statstrip">' + ''.join(f'<div class="stat" style="--delay:{i*60}ms"><strong>{number:,}</strong><span>{label}</span></div>' for i,(label,number) in enumerate([
         ('Records',len(source)),('Customers',source.customer.nunique()),('Markets',source.market.nunique()),
         ('Countries',source.country.nunique()),('Categories',source.category.nunique()),('Products',source["product"].nunique())]))+'</div>')
-    st.html('<div class="section-heading"><h2>Explore the analysis</h2><p>Four views of the same filtered portfolio.</p></div>')
-    modules=[
-        ('Overview','Market profitability','Compare revenue and margin across markets.','space_dashboard'),
-        ('Customers','Customer intelligence','Find high-value accounts and customers with losses.','group'),
-        ('Products','Product performance','Find product margin gaps and high-sales watchlists.','inventory_2'),
-        ('Discounts','Discount simulator','Model the effect of a changed discount on profit.','sell')]
-    c1,c2,c3,c4=st.columns(4)
-    for col,(target,title,desc,ic) in zip([c1,c2,c3,c4],modules):
-        with col,st.container(border=True):
-            st.html(f'<div class="module-card"><h3>{title}</h3><p>{desc}</p></div>')
-            st.button(f'Explore {target.lower()}',icon=f':material/{ic}:',on_click=navigate,args=(target,),key='home_'+target,width='stretch')
-    st.html('<div class="section-heading"><h2>Research and reproducibility</h2><p>Unified Mentor internship case study. The dashboard uses a separate synthetic portfolio when the private case file is unavailable.</p></div>')
-    with st.container(border=True):
-        st.html("""<div class="research-teaser"><div><div class="eyebrow">RESEARCH REPORT · ZENODO</div>
-        <h3>Customer Profitability and Discount Margin Analysis</h3>
-        <p>Explore the 59,491 completed case records, the customer loss analysis and the product-market discount comparison.</p></div>
-        <div class="paper-stats"><strong>0.87 pp</strong><span>Standardized margin gap in the research case</span></div></div>""")
-        a,b=st.columns(2)
-        a.button('Project and methodology',on_click=navigate,args=('Project',),key='home_project',width='stretch')
-        b.link_button('View DOI', 'https://doi.org/10.5281/zenodo.25630571',width='stretch')
+    workflow('home')
+    case_story()
+    technology_stack()
+    resources('home')
     st.html('<div class="footer">Boddapati Venkata Sumanth · Unified Mentor internship project</div>')
     st.stop()
 
 if page=='Project':
-    st.html('<div class="section-heading page-heading"><div class="eyebrow">PROJECT & RESEARCH</div><h2>How APL Logistics works</h2><p>From case records to reproducible profitability measures.</p></div>')
+    st.html('<div class="section-heading page-heading"><div class="eyebrow">PROJECT & RESEARCH</div><h2>How APL Logistics works</h2><p>Customer profitability and discount margin analysis · Unified Mentor</p></div>')
+    case_story()
+    st.html('<div class="section-heading"><h2>Analysis pipeline</h2><p>From case records to reproducible profitability measures.</p></div>')
     st.html("""<div class="pipeline">
     <div class="flow-step"><b>01 · Dataset</b><p>Read order-item records or generate a reproducible synthetic portfolio.</p></div>
     <div class="flow-step"><b>02 · Filter</b><p>Choose a status, market, segment, product and discount range.</p></div>
@@ -230,21 +294,20 @@ if page=='Project':
         <div class="stat"><strong>0.87 pp</strong><span>Standardized discount gap</span></div></div>""")
         st.markdown('The observed full-price margin advantage of 1.16 percentage points narrowed after applying common product and market weights. The comparison does not establish that changing discounts will improve profit.')
         a,b=st.columns(2)
-        a.link_button('Open Zenodo DOI', 'https://doi.org/10.5281/zenodo.25630571',icon=':material/open_in_new:',type='primary',width='stretch')
-        b.link_button('Read PDF on GitHub','https://github.com/venkatasumanth987-ui/apl-logistics-dashboard/blob/main/reports/APL_Logistics_IEEE_Research_Paper.pdf',icon=':material/description:',width='stretch')
+        a.link_button('Open Zenodo DOI', PAPER_DOI,icon=':material/open_in_new:',type='primary',width='stretch')
+        b.link_button('Read PDF on GitHub', PAPER_PDF,icon=':material/description:',width='stretch')
     with st.container(border=True):
         panel('Financial definitions')
         st.markdown("""**Net margin** = 100 × total reported profit / total net sales.  
 **Discount scenario** = gross sales × (1 − proposed discount rate). Simulated profit changes by the difference in simulated and recorded net sales.  
 Account tiers are recalculated from the active selection. Counts are records, because a unique order key is unavailable.""")
         st.caption('Competition, demand, returns and fulfillment costs can change. The simulator keeps volume and costs fixed. Monetary figures retain source units.')
+    technology_stack()
+    resources('project')
     with st.container(border=True):
-        panel('Technology and reproducibility')
-        st.html('<div class="tech"><span>Python</span><span>pandas</span><span>NumPy</span><span>Plotly</span><span>Streamlit</span></div>')
-        st.markdown('Run the project locally with the pinned requirements. The fixed-seed synthetic data lets reviewers reproduce the demo without accessing private customer data.')
-        a,b=st.columns(2)
-        a.link_button('GitHub repository','https://github.com/venkatasumanth987-ui/apl-logistics-dashboard',width='stretch')
-        b.button('Explore dashboard',on_click=navigate,args=('Overview',),key='project_overview',width='stretch')
+        panel('Reproduce the analysis','The fixed-seed synthetic data lets reviewers reproduce the demo without accessing private customer records.')
+        st.code('python -m pip install -r requirements.txt\npython -m streamlit run app.py\npython verify.py',language='bash')
+        st.button('Explore dashboard',on_click=navigate,args=('Overview',),key='project_overview',width='stretch',type='primary')
     st.html('<div class="footer">Boddapati Venkata Sumanth · Unified Mentor internship project</div>')
     st.stop()
 
@@ -256,6 +319,7 @@ st.html(f"""<div class="mast"><div class="ship">{harbor()}</div>
 st.html('<div class="scope"><span class="scope-label">Selection</span>' +
         (''.join(f'<span class="filter-chip">{escape(v)}</span>' for v in active_filters) if active_filters else '<span class="filter-chip">Default completed selection</span>') +
         f'<span class="scope-count">{len(d):,} / {len(source):,} records</span></div>')
+st.html('<div class="filter-guide">Use the Filters control in the top-left to adjust the portfolio.</div>')
 if d.empty:
     st.info('No records match this discount range. Widen the range or reset filters.')
     st.stop()

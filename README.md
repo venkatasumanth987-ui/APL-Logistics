@@ -29,7 +29,7 @@ Across 59,491 completed records, the full-price margin exceeded the discounted m
 
 High sales can hide weak margins. This Unified Mentor project compares customers, products and markets to identify where a pricing review could have the greatest effect. A simulator lets you test a proposed discount without changing the recorded figures.
 
-The app opens on an animated logistics landing page with the full synthetic dataset footprint. Select **Explore dashboard** to start analyzing **COMPLETE** records. Use the sidebar (expand it on mobile) to narrow the selection by location, customer segment, category, product or recorded discount. Active filter chips and the coverage indicator show the selected population. Choose **Reset filters** to reproduce the figures below.
+The app opens on an animated logistics landing page with the full synthetic dataset footprint. Select **Explore dashboard** to start analyzing **COMPLETE** records. Open **Filters** in the upper-left corner to narrow the selection by location, customer segment, category, product or recorded discount. Active filter chips and the coverage indicator show the selected population. Choose **Reset filters** to reproduce the figures below. Use **Hide** to close the sidebar and expand the dashboard to the full available screen width.
 
 ## Synthetic demo at a glance
 
@@ -46,15 +46,15 @@ The app opens on an animated logistics landing page with the full synthetic data
 
 | View | What to explore |
 | --- | --- |
-| Home | Explore the dataset footprint, jump directly to analysis modules and open the research paper. |
+| Home | Explore the dataset footprint, five interactive methodology cards, research outcomes, technology stack and resource links. |
 | Overview | Switch between profit, net sales and margin. Explore regions, countries, shipping duration and calculated portfolio insights. |
 | Data explorer | Search within the selected records, choose fields and export matching records. |
 | Customers | Compare the five highest and lowest customer profits, search by ID and view the animated customer-tier distribution and segment contributions. |
 | Products | Explore the category heatmap, compare sales with margin and isolate products with losses. |
 | Discounts | Compare full-price and discounted records, test a proposed discount and explore the modeled profit sensitivity curve. |
-| Project | Review the analysis workflow, research findings, limitations and publication links. |
+| Project | Review the analysis workflow, research findings, limitations, interactive technology cards, publication and video links, and reproducibility steps. |
 
-The ocean-green and amber interface includes responsive layouts, an animated harbor illustration, chart entrance effects and hover feedback. Animations respect the device's reduced-motion preference.
+The ocean-green and amber interface includes responsive layouts, full-width sidebar reflow, an animated harbor illustration, chart entrance effects and hover feedback. Twelve expandable technology cards explain the actual tools used. Animations respect the device's reduced-motion preference.
 
 ## Three Questions to Try
 
@@ -95,8 +95,8 @@ Under those assumptions, simulated profit increases by **138,033.14** and margin
 Use Python 3.12 and Git. Run the commands below in a fresh virtual environment.
 
 ```bash
-git clone https://github.com/venkatasumanth987-ui/apl-logistics-dashboard.git
-cd apl-logistics-dashboard
+git clone https://github.com/venkatasumanth987-ui/apl-logistics.git
+cd apl-logistics
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
@@ -117,7 +117,8 @@ Run `python verify.py` from the project folder to check the financial calculatio
 | [calculations.py](calculations.py) | Margin, customer tiers and discount scenarios |
 | [sample_data.py](sample_data.py) | Reproducible synthetic records |
 | [verify.py](verify.py) | Financial and interface tests |
-| [style.css](style.css) | Responsive layout, dark theme and animation styles |
+| [style.css](style.css) | Responsive layout, sidebar reflow, dark theme and animation styles |
+| [assets/logos](assets/logos/) | Technology logos shared with the EduPro portfolio |
 | [requirements.txt](requirements.txt) | Pinned dependencies |
 
 ## Limitations and Next Steps

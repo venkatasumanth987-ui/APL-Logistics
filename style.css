@@ -1,6 +1,6 @@
 :root{--gold:#f3bd76;--aqua:#4bd9bd;--soft:#afc5c7;--line:#29444b;--panel:#10252b;--deep:#08171c}
-[data-testid=stMainBlockContainer]{padding:2.15rem max(3%,18px) 3.5rem;max-width:1720px}
-[data-testid=stHeader]{background:transparent;height:1.8rem}
+[data-testid=stMainBlockContainer]{width:100%!important;max-width:none!important;box-sizing:border-box;padding:3.65rem clamp(18px,2.6vw,52px) 3.5rem;container:dash / inline-size}
+[data-testid=stHeader]{background:#08171c;height:3.25rem}
 [data-testid=stSidebar]{border-right:1px solid var(--line)}
 [data-testid=stSidebarHeader]{height:2.15rem}
 [data-testid=stSidebarUserContent]{padding:0 0 1rem}
@@ -126,3 +126,57 @@
 .module-card h3{padding-top:0}
 @media(max-width:1200px){.module-card{min-height:109px}}
 @media(max-width:650px){.module-card{min-height:0}}
+
+/* Full-width shell and exposed sidebar toggle. Keep native Streamlit widgets. */
+[data-testid=stExpandSidebarButton]{width:auto!important;padding-inline:8px!important;gap:7px;min-height:32px}
+[data-testid=stExpandSidebarButton]::after{content:"Filters";font-size:12px;font-weight:650;color:#d1e6e1;letter-spacing:.1px}
+[data-testid=stExpandSidebarButton]:hover::after{color:var(--gold)}
+.filter-guide{color:var(--soft);font-size:12px;line-height:1.35;margin-top:-6px}
+[data-testid=stApp]:has([data-testid=stSidebar][aria-expanded="true"]) .filter-guide{display:none}
+.st-key-nav label{scroll-margin-top:3.7rem}
+
+/* Shared portfolio landing hierarchy; cards use APL's own maritime palette. */
+.portfolio-section{margin:30px 0 0}
+.portfolio-section h2{font-size:clamp(23px,3vw,39px);font-weight:740;letter-spacing:-1.05px;line-height:1.14;padding:0;margin:0 0 6px;color:#f1f8f7}
+.portfolio-section p{font-size:14px;line-height:1.45;margin:0;color:var(--soft)}
+.st-key-home_workflow [data-testid=stHorizontalBlock],:is(.st-key-home_resources,.st-key-project_resources) [data-testid=stHorizontalBlock]{display:grid;gap:12px;align-items:stretch}
+.st-key-home_workflow [data-testid=stHorizontalBlock]{grid-template-columns:repeat(5,minmax(0,1fr))}
+:is(.st-key-home_resources,.st-key-project_resources) [data-testid=stHorizontalBlock]{grid-template-columns:repeat(4,minmax(0,1fr))}
+:is(.st-key-home_workflow,.st-key-home_resources,.st-key-project_resources) [data-testid=stColumn]{width:100%!important;min-width:0!important;flex:none!important}
+:is(.st-key-home_workflow,.st-key-home_resources,.st-key-project_resources) [data-testid=stVerticalBlockBorderWrapper]{height:100%;transition:border-color .2s,background .2s,transform .2s;border-left:3px solid #438b83}
+:is(.st-key-home_workflow,.st-key-home_resources,.st-key-project_resources) [data-testid=stVerticalBlockBorderWrapper]:hover{border-color:#71b8ac;background:#153139}
+.workflow-card,.resource-card{min-height:126px;animation:arrive .4s var(--delay,0ms) both}
+.workflow-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#214046;margin-bottom:10px}
+.workflow-card h3,.resource-card h3,.story-card h3{font-size:17px;line-height:1.25;font-weight:680;padding:0;margin:0 0 7px;color:#f2faf8}
+.workflow-card p,.resource-card p,.story-card p{font-size:13px;line-height:1.5;color:#b8cecc;margin:0}
+.resource-card{min-height:72px}
+.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.story-card{padding:20px;border-radius:14px;background:linear-gradient(138deg,#15343b,#10262b);border:1px solid var(--line);border-top:2px solid #62b7a8;animation:arrive .45s var(--delay,0ms) both;transition:background .2s,border-color .2s}
+.story-card:last-child{border-top-color:var(--gold)}
+.story-card:hover{background:#19363b;border-color:#5d998e}
+.story-tag{font-size:12px;color:var(--gold);display:block;text-transform:uppercase;letter-spacing:.8px;font-weight:750;margin-bottom:9px}
+.story-card h3{font-size:19px}
+.story-card small{display:block;color:#a4c4bf;margin-top:10px;font-size:11px}
+.tech-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;align-items:start}
+.tech-card{border:1px solid #314c51;border-left:3px solid var(--aqua);border-radius:12px;background:#142a2e;min-width:0;animation:arrive .4s var(--delay,0ms) both;transition:background-color .18s,border-color .18s,transform .18s}
+.tech-card summary{cursor:pointer;display:flex;align-items:center;gap:9px;list-style:none;min-height:67px;padding:13px 12px;font-size:15px;font-weight:620;color:#ecf6f4}
+.tech-card summary::-webkit-details-marker{display:none}
+.tech-card summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.tech-card[open]{border-color:#e4b26e;background:#203739}
+.tech-card:hover{background:#1d3538;border-color:#5aa99c}
+.tech-card[open] .tech-caret{transform:rotate(45deg);color:var(--gold)}
+.tech-caret{margin-left:auto;font-size:17px;line-height:1;color:#91bdb6;transition:transform .18s;flex:none}
+.tech-logo,.tech-symbol{width:32px;height:32px;flex:0 0 32px;border-radius:7px;display:grid;place-items:center}
+.tech-logo{background:#f1eee4;padding:4px}
+.tech-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.tech-symbol{font-size:10px;letter-spacing:-.35px;color:#f1bd76;background:#293e3f;font-weight:800}
+.tech-name{overflow-wrap:anywhere;line-height:1.2}
+.tech-card>p{padding:0 13px 14px 13px;color:#c6dcda;font-size:13px;line-height:1.5;margin:0;animation:arrive .2s both}
+@media(hover:hover){.tech-card:not([open]):hover{transform:translateY(-2px)}}
+@container dash (max-width:1590px){.tech-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container dash (max-width:1220px){.tech-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.st-key-home_workflow [data-testid=stHorizontalBlock]{grid-template-columns:repeat(3,minmax(0,1fr))}.workflow-card{min-height:118px}}
+@container dash (max-width:850px){.tech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.st-key-home_workflow [data-testid=stHorizontalBlock]{grid-template-columns:repeat(2,minmax(0,1fr))}:is(.st-key-home_resources,.st-key-project_resources) [data-testid=stHorizontalBlock]{grid-template-columns:repeat(2,minmax(0,1fr))}.story-grid{grid-template-columns:1fr}.workflow-card{min-height:116px}}
+@container dash (max-width:560px){.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tech-card summary{min-height:56px;padding:10px 8px;gap:7px;font-size:13px}.tech-logo,.tech-symbol{width:27px;height:27px;flex:0 0 27px}.tech-card>p{font-size:12px;padding:0 9px 10px}.st-key-home_workflow [data-testid=stHorizontalBlock],:is(.st-key-home_resources,.st-key-project_resources) [data-testid=stHorizontalBlock]{grid-template-columns:1fr}.workflow-card,.resource-card{min-height:0}.story-card{padding:15px}.portfolio-section{margin-top:20px}}
+
+[data-testid=stSidebarCollapseButton] button{width:auto!important;gap:5px;padding-inline:5px!important}
+[data-testid=stSidebarCollapseButton] button::before{content:"Hide";font-size:11px;color:#bdd4d0;font-weight:600}

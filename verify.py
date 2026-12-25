@@ -35,6 +35,12 @@ def visit(name):
 
 check()
 assert app.radio(key='nav').value=='Home'
+for name in ['Data explorer','Overview','Customers','Products','Discounts']:
+    assert app.button(key=f'home_{name}')
+app.button(key='home_how').click().run()
+check()
+assert app.radio(key='nav').value=='Project'
+visit('Home')
 app.button(key='home_Overview').click().run()
 check()
 assert app.radio(key='nav').value=='Overview'
@@ -71,4 +77,4 @@ choose('status','All statuses')
 assert app.warning
 visit('Overview')
 assert app.dataframe[0].value.Records.sum()==len(data)
-print('All financial, landing, data explorer, project, navigation, filtering, reset and scenario checks passed.')
+print('All financial, portfolio landing, methodology navigation, data explorer, project, filtering, reset and scenario checks passed.')
