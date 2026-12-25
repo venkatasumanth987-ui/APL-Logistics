@@ -34,6 +34,16 @@ def visit(name):
     check()
 
 check()
+assert app.radio(key='nav').value=='Home'
+app.button(key='home_Overview').click().run()
+check()
+assert app.radio(key='nav').value=='Overview'
+visit('Data explorer')
+app.text_input(key='record_search').set_value('Europe').run()
+check()
+assert app.dataframe[0].value.market.eq('Europe').all()
+visit('Project')
+check()
 visit('Customers')
 app.text_input(key='search').set_value(str(customers.index.max())).run()
 check()
@@ -54,11 +64,11 @@ assert len(app.info)>0
 app.slider(key='filter_discount').set_range(8,8).run()
 check()
 assert 'No records' in app.info[0].value
-app.button[0].click().run()
+app.button(key='reset_filters').click().run()
 check()
 assert app.selectbox(key='filter_market').value=='All markets'
 choose('status','All statuses')
 assert app.warning
 visit('Overview')
 assert app.dataframe[0].value.Records.sum()==len(data)
-print('All financial, navigation, filtering, reset and scenario checks passed.')
+print('All financial, landing, data explorer, project, navigation, filtering, reset and scenario checks passed.')

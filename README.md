@@ -28,7 +28,7 @@ Across 59,491 completed records, the full-price margin exceeded the discounted m
 
 High sales can hide weak margins. This Unified Mentor project compares customers, products and markets to identify where a pricing review could have the greatest effect. A simulator lets you test a proposed discount without changing the recorded figures.
 
-The dashboard opens with order status set to **COMPLETE**. Use the sidebar to narrow the selection by location, customer segment, category, product or recorded discount. Choose **Reset filters** to reproduce the figures below.
+The app opens on an animated logistics landing page with the full synthetic dataset footprint. Select **Explore dashboard** to start analyzing **COMPLETE** records. Use the sidebar (expand it on mobile) to narrow the selection by location, customer segment, category, product or recorded discount. Active filter chips and the coverage indicator show the selected population. Choose **Reset filters** to reproduce the figures below.
 
 ## Synthetic demo at a glance
 
@@ -45,10 +45,15 @@ The dashboard opens with order status set to **COMPLETE**. Use the sidebar to na
 
 | View | What to explore |
 | --- | --- |
-| Overview | Switch between profit, net sales and margin. Explore regions, countries and shipping duration. |
-| Customers | Compare the five highest and lowest customer profits, search by ID and view segment contributions. |
+| Home | Explore the dataset footprint, jump directly to analysis modules and open the research paper. |
+| Overview | Switch between profit, net sales and margin. Explore regions, countries, shipping duration and calculated portfolio insights. |
+| Data explorer | Search within the selected records, choose fields and export matching records. |
+| Customers | Compare the five highest and lowest customer profits, search by ID and view the animated customer-tier distribution and segment contributions. |
 | Products | Explore the category heatmap, compare sales with margin and isolate products with losses. |
-| Discounts | Compare full-price and discounted records, then test a proposed discount. |
+| Discounts | Compare full-price and discounted records, test a proposed discount and explore the modeled profit sensitivity curve. |
+| Project | Review the analysis workflow, research findings, limitations and publication links. |
+
+The ocean-green and amber interface includes responsive layouts, an animated harbor illustration, chart entrance effects and hover feedback. Animations respect the device's reduced-motion preference.
 
 ## Three Questions to Try
 
@@ -99,7 +104,7 @@ Open the local URL printed in the terminal, usually [localhost:8501](http://loca
 
 ### Verify the dashboard
 
-Run `python verify.py` from the project folder to check the financial calculations, navigation, filters, reset button and discount simulator.
+Run `python verify.py` from the project folder to check the financial calculations, landing-page navigation, record search, project page, filters, reset button and discount simulator.
 
 ## Repository Guide
 
@@ -107,11 +112,11 @@ Run `python verify.py` from the project folder to check the financial calculatio
 | --- | --- |
 | [reports](reports/) | Three-page research report with methods, results and references |
 | [videos](videos/) | Project walkthrough and Unified Mentor internship reflection |
-| [app.py](app.py) | Streamlit dashboard, filters and CSV exports |
+| [app.py](app.py) | Streamlit landing page, analysis views, filters, research overview and CSV exports |
 | [calculations.py](calculations.py) | Margin, customer tiers and discount scenarios |
 | [sample_data.py](sample_data.py) | Reproducible synthetic records |
 | [verify.py](verify.py) | Financial and interface tests |
-| [style.css](style.css) | Layout and styling |
+| [style.css](style.css) | Responsive layout, dark theme and animation styles |
 | [requirements.txt](requirements.txt) | Pinned dependencies |
 
 ## Limitations and Next Steps
