@@ -10,7 +10,7 @@
 ## Research paper
 
 **[Customer Profitability and Discount Margin Analysis: An APL Logistics Case Study](reports/APL_Logistics_IEEE_Research_Paper.pdf)**  
-Boddapati Venkata Sumanth · 3 pages · 25 December 2026 · [DOI 10.5281/zenodo.25630571](https://doi.org/10.5281/zenodo.25630571)
+Boddapati Venkata Sumanth [DOI 10.5281/zenodo.25630571](https://doi.org/10.5281/zenodo.25630571)
 
 Across 59,491 completed records, the full-price margin exceeded the discounted margin by **1.16 percentage points**. With the same product and market weights, the gap narrowed to **0.87 points**. The comparison cannot establish how changing discounts would affect profit.
 
