@@ -1,6 +1,6 @@
 # APL Logistics | Supply Chain Profitability Dashboard
 
-[**Open the live dashboard ↗**](https://apl-logistics-dashboard-mq9jskoiatce2qsftidnxm.streamlit.app/) · [Explore the demo](#explore-the-demo) · [Run locally](#run-locally) · [How the metrics work](#how-the-metrics-work)
+[**Open the live dashboard ↗**](https://apl-logistics-dashboard-mq9jskoiatce2qsftidnxm.streamlit.app/) · [Explore the demo](#explore-the-demo) · [Dashboard views](#dashboard-views) · [Metric calculations](calculations.py)
 
 ![Python](https://img.shields.io/badge/Python-3.12-306998?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.52.2-FF4B4B?logo=streamlit&logoColor=white)
@@ -10,7 +10,12 @@
 **Which markets earn the most profit, and which keep the most profit per unit of sales?** This dashboard lets you compare both rankings, trace differences to products and customers, and test how a change in discounts could affect margins.
 
 > [!NOTE]
-> The public app generates **18,000 synthetic records** with a fixed random seed. All figures below come from that demo. The original case study used a separate dataset of 180,519 records. Customer IDs and transactions from that file stay out of the public repository.
+> The live dashboard uses **18,000 synthetic records**. The project video explains findings from **180,519 original case records**, including 59,491 completed records. The figures in the demo differ because the original customer transactions remain private.
+
+| Watch on YouTube | What the video covers |
+| --- | --- |
+| [APL Logistics project walkthrough](https://youtu.be/9iERgiap0kI) | Why Europe led in total profit while Africa led in margin, and how margins varied by discount status. |
+| [Internship experience](https://youtu.be/OoByWaLL6MQ) | Lessons from analyzing logistics data and building EduPro during the Unified Mentor internship. |
 
 ## Explore the demo
 
