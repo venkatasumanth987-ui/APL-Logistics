@@ -16,13 +16,21 @@
 > [!NOTE]
 > The project video covers the original case study of **180,519 records**. The public dashboard generates **18,000 synthetic records** with a fixed seed. The tables and examples below use the demo so you can reproduce them without private customer data.
 
+## 📄 Research Report
+
+[![Read the report](https://img.shields.io/badge/Research_Report-Read_PDF-12645B?style=for-the-badge&logo=readthedocs&logoColor=white)](reports/APL_Logistics.pdf)
+
+**[Customer Profitability and Discount Margins in the APL Logistics Case Study](reports/APL_Logistics.pdf)** · Boddapati Venkata Sumanth · 6 pages
+
+The report examines 59,491 completed records from the original case study. The margin gap between full-price and discounted sales fell from 1.16 to 0.87 percentage points after adjusting for product and market mix.
+
 ## 🎥 Video Walkthroughs
 
 [![Watch the project video](https://img.shields.io/badge/APL_Logistics-Project_Video-CC0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/9iERgiap0kI)
 [![Watch the internship video](https://img.shields.io/badge/Unified_Mentor-Internship_Experience-26354F?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/OoByWaLL6MQ)
 
-- **Project** · [Supply chain and profitability analytics](https://youtu.be/9iERgiap0kI)
-- **Internship** · [Lessons from both projects at Unified Mentor](https://youtu.be/OoByWaLL6MQ)
+- **Project** · [Supply chain and profitability analytics](https://youtu.be/9iERgiap0kI) · [Download MP4 (1 min)](videos/APL_Logistics.mp4?raw=true)
+- **Internship** · [Lessons from both projects at Unified Mentor](https://youtu.be/OoByWaLL6MQ) · [Download MP4 (1 min)](videos/Internship.mp4?raw=true)
 
 ## About the Project
 
@@ -101,6 +109,8 @@ Open the local URL printed in the terminal, usually [localhost:8501](http://loca
 
 | File or folder | Purpose |
 | --- | --- |
+| [reports](reports/) | Six-page research report with methods, results and references |
+| [videos](videos/) | Project walkthrough and Unified Mentor internship reflection |
 | [app.py](app.py) | Streamlit dashboard, filters and CSV exports |
 | [calculations.py](calculations.py) | Margin, customer tiers and discount scenarios |
 | [sample_data.py](sample_data.py) | Reproducible synthetic records |
